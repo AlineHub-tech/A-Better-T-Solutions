@@ -41,14 +41,14 @@ export default function Footer() {
 
         {/* 3. CONTACT INFO */}
         <div className="footer-section contact">
-          <h3 className="section-title">Reach Us</h3>
+          <h3 className="section-titlee">Reach Us</h3>
           <div className="contact-item">
             <FaMapMarkerAlt className="gold-icon" />
             <span>Kigali, Rwanda (Batsinda)</span>
           </div>
           <div className="contact-item">
             <FaPhoneAlt className="gold-icon" />
-            <span>+250 796 023 452</span>
+            <span>+250 726 112 2930</span>
           </div>
           <div className="contact-item">
             <FaEnvelope className="gold-icon" />
