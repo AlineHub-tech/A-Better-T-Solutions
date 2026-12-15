@@ -70,13 +70,13 @@ export default function Store() {
                       </Link>
                       
                      <a 
-  href={`https://whatsapp.com{encodeURIComponent("Hello A Better-T Solutions! I'm interested in ordering: " + item.title)}`} 
-  className="btn-order"
-  target="_blank"
-  rel="noopener noreferrer"
->
-  <FaWhatsapp /> Order Now
-</a>
+                  href={`https://whatsapp.com{encodeURIComponent("Hello A Better-T Solutions! I'm interested in ordering: " + item.title)}`} 
+                  className="btn-order"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                   >
+                     <FaWhatsapp /> Order Now
+                 </a>
 
                     </div>
                   </div>

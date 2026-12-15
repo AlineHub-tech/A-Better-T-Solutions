@@ -1,8 +1,21 @@
 import React from "react";
-import { FaPhoneAlt, FaEnvelope, FaMapMarkerAlt, FaClock, FaPaperPlane, FaWhatsapp } from "react-icons/fa";
+import { FaPhoneAlt, FaEnvelope, FaMapMarkerAlt, FaClock, FaPaperPlane, FaWhatsapp, FaArrowRight } from "react-icons/fa";
 import "../styles/Contact.css";
 
 export default function Contact() {
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    const subject = `[A Better-T website] ${formData.get("subject")}`;
+    const body = [
+      `Name: ${formData.get("name")}`,
+      `Email: ${formData.get("email")}`,
+      "",
+      formData.get("message"),
+    ].join("\n");
+    window.location.href = `mailto:abettertomorrowf@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  };
+
   return (
     <div className="contact-page-wrapper">
       {/* 1. HERO SECTION */}
@@ -24,7 +37,7 @@ export default function Contact() {
               <div className="info-icon"><FaPhoneAlt /></div>
               <div className="info-text">
                 <h4>Call Us</h4>
-                <p>+250 796 023 452</p>
+                <a href="tel:+250796023452">+250 796 023 452</a>
               </div>
             </div>
 
@@ -32,7 +45,7 @@ export default function Contact() {
               <div className="info-icon"><FaEnvelope /></div>
               <div className="info-text">
                 <h4>Email Us</h4>
-                <p>abettertomorrowf@gmail.com</p>
+                <a href="mailto:abettertomorrowf@gmail.com">abettertomorrowf@gmail.com</a>
               </div>
             </div>
 
@@ -40,7 +53,7 @@ export default function Contact() {
               <div className="info-icon"><FaMapMarkerAlt /></div>
               <div className="info-text">
                 <h4>Visit Us</h4>
-                <p>Kigali, Rwanda (Batsinda)</p>
+                <a href="https://maps.google.com/?q=Batsinda,Kigali,Rwanda" target="_blank" rel="noreferrer">Kigali, Rwanda (Batsinda)</a>
               </div>
             </div>
 
@@ -55,7 +68,7 @@ export default function Contact() {
             <div className="whatsapp-box">
               <h4>Direct Chat</h4>
               <p>For faster response, chat with our experts on WhatsApp.</p>
-              <a href="https://wa.me" className="btn-wa">
+              <a href="https://wa.me/250796023452?text=Hello%20A%20Better-T%20Solutions%2C%20I%20would%20like%20to%20discuss%20a%20project." className="btn-wa" target="_blank" rel="noreferrer">
                 <FaWhatsapp /> Chat Now
               </a>
             </div>
@@ -64,27 +77,30 @@ export default function Contact() {
           {/* RIGHT SIDE: FORM */}
           <div className="contact-form-card">
             <h3 className="form-title">Send Us a Message</h3>
-            <form className="pro-form">
+            <p className="form-intro">Share a few details and your email app will open with a message ready to send.</p>
+            <form className="pro-form" onSubmit={handleSubmit}>
               <div className="form-group">
-                <label>Full Name</label>
-                <input type="text" placeholder="e.g. John Doe" required />
+                <label htmlFor="contact-name">Full Name</label>
+                <input id="contact-name" name="name" type="text" autoComplete="name" placeholder="e.g. John Doe" required />
               </div>
               <div className="form-group">
-                <label>Email Address</label>
-                <input type="email" placeholder="example@mail.com" required />
+                <label htmlFor="contact-email">Email Address</label>
+                <input id="contact-email" name="email" type="email" autoComplete="email" placeholder="example@mail.com" required />
               </div>
               <div className="form-group">
-                <label>Subject</label>
-                <select>
+                <label htmlFor="contact-subject">What can we help with?</label>
+                <select id="contact-subject" name="subject" defaultValue="Graphic Design">
                   <option>Graphic Design</option>
                   <option>Web Development</option>
                   <option>Store Inquiry</option>
+                  <option>Digital Marketing</option>
+                  <option>Business IT Support</option>
                   <option>Other</option>
                 </select>
               </div>
               <div className="form-group">
-                <label>Your Message</label>
-                <textarea rows="5" placeholder="How can we help you?"></textarea>
+                <label htmlFor="contact-message">Your Message</label>
+                <textarea id="contact-message" name="message" rows="5" placeholder="Tell us a little about your project..." required></textarea>
               </div>
               <button type="submit" className="btn-submit">
                 Send Message <FaPaperPlane />
@@ -92,6 +108,19 @@ export default function Contact() {
             </form>
           </div>
 
+        </div>
+      </section>
+
+      <section className="contact-next-step">
+        <div className="container next-step-inner">
+          <div>
+            <span className="pro-tag">Not sure where to start?</span>
+            <h2>Tell us what you’re trying to achieve.</h2>
+            <p>We’ll help you identify the right service and a practical next step.</p>
+          </div>
+          <a href="https://wa.me/250796023452?text=Hello%20A%20Better-T%20Solutions%2C%20I%20need%20help%20choosing%20a%20service." className="btn-next-step" target="_blank" rel="noreferrer">
+            Chat with our team <FaArrowRight />
+          </a>
         </div>
       </section>
     </div>

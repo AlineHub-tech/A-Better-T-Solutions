@@ -111,6 +111,17 @@ export default function Services() {
           </div>
         </div>
       </section>
+
+      <section className="services-cta">
+        <div>
+          <span className="pro-tag">Have a project in mind?</span>
+          <h2>Let’s find the right solution for your business.</h2>
+          <p>Talk to our team about your goals, timeline, and the best next step.</p>
+        </div>
+        <Link to="/contact" className="cta-link">
+          Get a free consultation <FaArrowRight />
+        </Link>
+      </section>
     </div>
   );
 }

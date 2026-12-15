@@ -1,6 +1,7 @@
 import React from "react";
 // Twahinduye FaTarget tuyigira FaBullseye kuko ariyo iri muri library
-import { FaEye, FaBullseye, FaGem, FaAward, FaUsers, FaLightbulb } from "react-icons/fa";
+import { Link } from "react-router-dom";
+import { FaArrowRight, FaEye, FaBullseye, FaGem, FaAward, FaUsers, FaLightbulb } from "react-icons/fa";
 import "../styles/About.css";
 
 export default function About() {
@@ -96,6 +97,19 @@ export default function About() {
               <p>Your vision is our priority. We work closely with you to achieve your goals.</p>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section className="about-cta">
+        <div className="container about-cta-inner">
+          <div>
+            <span className="pro-tag">Let’s work together</span>
+            <h2>Have a big idea? Let’s make it real.</h2>
+            <p>Tell us where you want to go. We’ll help you find a clear, creative way to get there.</p>
+          </div>
+          <Link to="/contact" className="about-cta-button">
+            Start a conversation <FaArrowRight />
+          </Link>
         </div>
       </section>
     </div>
