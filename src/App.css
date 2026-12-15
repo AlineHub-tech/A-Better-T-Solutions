@@ -1,41 +1,55 @@
-#root {
-  max-width: 1280px;
-  margin: 0 auto;  padding: 2rem;
-  text-align: center;
+/* NAVBAR RESPONSIVE */
+.main-navbar {
+  width: 100% !important;
+  overflow: hidden !important;
+  height: 70px;
+  background: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 9999;
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
+.nav-container {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  width: 100% !important;
+  padding: 0 15px !important;
 }
 
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
+.logo-section {
+  max-width: 70% !important; /* Birinda logo kurenga screen */
+  display: flex !important;
+  align-items: center !important;
+}
+
+.nav-logo-img { width: 35px !important; height: 35px !important; }
+.brand-name { font-size: 0.9rem !important; }
+
+/* MOBILE MENU DRAWER */
+@media screen and (max-width: 1024px) {
+  .nav-items {
+    position: fixed !important;
+    top: 0 !important;
+    right: -100% !important; /* Hide far away */
+    width: 280px !important; /* Use fixed pixels, NOT percentage */
+    max-width: 85% !important;
+    height: 100vh !important;
+    background: #fff !important;
+    flex-direction: column !important;
+    padding: 80px 20px !important;
+    transition: 0.4s ease-in-out !important;
+    z-index: 10000 !important;
+    box-shadow: -5px 0 15px rgba(0,0,0,0.1);
   }
-  to {
-    transform: rotate(360deg);
+
+  .nav-items.active {
+    right: 0 !important; /* Slide in correctly */
   }
-}
 
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
+  .nav-contact-btn {
+    width: 100% !important;
+    text-align: center !important;
+    justify-content: center !important;
   }
-}
-
-.card {
-  padding: 2em;
-}
-
-.read-the-docs {
-  color: #888;
 }
